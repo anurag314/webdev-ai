@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Chat App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <button class="icon-btn" id="toggleSidebar" title="Close menu">
+        <span class="material-icons-round">menu</span>
+      </button>
+      <button class="new-chat-btn" id="newChatBtn">
+        <span class="material-icons-round">edit</span>
+        <span class="btn-label">New Chat</span>
+      </button>
+    </div>
+
+    <div class="sidebar-section-label">Recent</div>
+    <ul class="chat-history" id="chatHistory">
+      <!-- Dynamically populated -->
+    </ul>
+
+    <div class="sidebar-footer">
+      <div class="user-profile">
+        <div class="avatar">A</div>
+        <span class="user-name">AI Chat User</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main" id="main">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <button class="icon-btn" id="toggleSidebarMobile" title="Menu">
+        <span class="material-icons-round">menu</span>
+      </button>
+      <div class="model-pill">
+        <span class="material-icons-round" style="font-size:16px;">auto_awesome</span>
+        <span>Gemini 1.5 Flash</span>
+      </div>
+      <div style="flex:1"></div>
+    </header>
+
+    <!-- Welcome Screen -->
+    <section class="welcome-screen" id="welcomeScreen">
+      <div class="welcome-logo">
+        <span class="material-icons-round gem-icon">auto_awesome</span>
+      </div>
+      <h1 class="welcome-heading">
+        <span class="gradient-text">Hello there!</span>
+      </h1>
+      <p class="welcome-sub">How can I help you today?</p>
+
+      <div class="suggestion-grid">
+        <button class="suggestion-card" data-prompt="Explain quantum computing in simple terms">
+          <span class="material-icons-round card-icon">science</span>
+          <span>Explain quantum computing in simple terms</span>
+        </button>
+        <button class="suggestion-card" data-prompt="Write a short poem about the ocean at night">
+          <span class="material-icons-round card-icon">edit_note</span>
+          <span>Write a short poem about the ocean</span>
+        </button>
+        <button class="suggestion-card" data-prompt="Give me a healthy meal plan for a week">
+          <span class="material-icons-round card-icon">restaurant</span>
+          <span>Give me a healthy weekly meal plan</span>
+        </button>
+        <button class="suggestion-card" data-prompt="What are the top programming languages in 2025?">
+          <span class="material-icons-round card-icon">code</span>
+          <span>Top programming languages in 2025</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Chat Messages -->
+    <section class="chat-section" id="chatSection">
+      <div class="messages-container" id="messagesContainer">
+        <!-- Messages go here -->
+      </div>
+    </section>
+
+    <!-- Input Bar -->
+    <div class="input-wrapper">
+      <div class="input-bar">
+        <button class="icon-btn attach-btn" title="Attach file">
+          <span class="material-icons-round">add</span>
+        </button>
+        <textarea
+          id="userInput"
+          class="chat-input"
+          placeholder="Ask Gemini anything..."
+          rows="1"
+        ></textarea>
+        <div class="input-actions">
+          <button class="icon-btn mic-btn" title="Voice input" id="micBtn">
+            <span class="material-icons-round">mic</span>
+          </button>
+          <button class="send-btn" id="sendBtn" disabled title="Send">
+            <span class="material-icons-round">arrow_upward</span>
+          </button>
+        </div>
+      </div>
+      <p class="disclaimer">AI Chat may display inaccurate info. Double-check important responses.</p>
+    </div>
+
+  </main>
+
+  <!-- API Key Modal -->
+  <div class="modal-overlay" id="apiModal">
+    <div class="modal">
+      <div class="modal-icon">
+        <span class="material-icons-round" style="font-size:40px;color:#8ab4f8">key</span>
+      </div>
+      <h2>Enter Your Gemini API Key</h2>
+      <p>Get a free API key from <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a> and paste it below to start chatting.</p>
+      <input type="password" id="apiKeyInput" placeholder="AIza..." class="api-input"/>
+      <div class="modal-actions">
+        <button class="primary-btn" id="saveApiKey">Start Chatting</button>
+      </div>
+      <p class="modal-note">Your key is stored locally in your browser only.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
